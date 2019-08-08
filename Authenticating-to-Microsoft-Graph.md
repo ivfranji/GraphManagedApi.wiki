@@ -1,4 +1,4 @@
-This article assumes that application has been registered in Azure. See this link for more information -> [Registering application](https://github.com/ivfranji/Microsoft.RestServices/wiki/RegisteringApp)
+This article assumes that application has been registered in Azure. See this link for more information -> [Registering application](https://github.com/ivfranji/GraphManagedApi/wiki/Registering-Microsoft-Graph-App)
 
 Once Azure Application has been setup and configured for consuming Graph Api, easiest was to authenticate is by implementing IAuthorizationProvider interface.
 
