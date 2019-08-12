@@ -1,6 +1,6 @@
 This article assumes that application has been registered in Azure. See this link for more information -> [Registering application](https://github.com/ivfranji/GraphManagedApi/wiki/Registering-Microsoft-Graph-App)
 
-Once Azure Application has been setup and configured for consuming Graph Api, easiest was to authenticate is by implementing IAuthorizationProvider interface.
+Once Azure Application has been setup and configured for consuming Graph Api, easiest was to authenticate is by implementing IAuthorizationProvider interface from Microsoft.Graph.CoreAuth namespace.
 
 IAuthorizationProvider have following definition:
 
@@ -24,6 +24,8 @@ public interface IAuthorizationProvider
 }
 
 ```
+
+AuthenticationHeaderValue from your implementation will be used as Authorization header passed to Graph API.
 
 Simplest way to implement that interface is by consuming ADAL library -> https://www.nuget.org/packages/Microsoft.IdentityModel.Clients.ActiveDirectory/
 
@@ -95,6 +97,28 @@ These should be values for AppConfig keys:
 1. AppConfig.TenantId -> Guid of your Office 365 tenant,
 2. AppConfig.CertThumbprint -> Certificate thumbprint retrieved while configuring Application manifest in Azure,
 3. AppConfig.ApplicationId -> Guid of your application on Azure (Application ID)
+
+Below is simple example of AppConfig.cs:
+
+```csharp
+
+internal static class AppConfig
+{
+    public static string TenantId { get => ConfigurationManager.AppSettings["TenantId"]; }
+    public static string CertThumbprint { get => ConfigurationManager.AppSettings["CertThumbprint"]; }
+    public static string ApplicationId { get => ConfigurationManager.AppSettings["ApplicationId"]; }
+}
+
+// App.config
+
+<appSettings>
+  <add key="TenantId" value="ac3d022d-e4ba-410f-ab36-778a04de6833"/>
+  <add key="CertThumbprint" value="FFFFFB302774DBCF0587F827FC746FD2FEE506FB"/>
+  <add key="ApplicationId" value="aaaaaaaa-aacf-4087-a101-759eb732dcdf"/>
+</appSettings>
+
+
+```
 
 Once interface implemented it can be used to provide authorization to the service:
 
