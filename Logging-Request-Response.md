@@ -64,7 +64,7 @@ internal class MyLogWriter : ILogWriter
 
 ```
 
-You can implement your own Microsoft.Graph.Logging.ILogWriter and associate it with ExchangeService:
+Once Microsoft.Graph.Logging.ILogWriter is implemented, like in example above, it can be associated with ExchangeService:
 
 ```csharp
 
