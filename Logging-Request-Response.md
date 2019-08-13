@@ -74,9 +74,19 @@ ExchangeServiceContext exchangeServiceContext = new ExchangeServiceContext(
 
 ExchangeService exchangeService = exchangeServiceContext["user@domain.com"];
 
-// Below will log responses to the server through MyLogWriter implementation of ILogWriter
+// Below will log responses through MyLogWriter implementation of ILogWriter
 exchangeService.LogWriter = new MyLogWriter();
 exchangeService.LoggingEnabled = true;
 exchangeService.LogFlag = LogFlag.Response;
 
+foreach (MailFolder mailFolder in 
+          exchangeService.FindFolders(WellKnownFolderName.MsgFolderRoot, new MailFolderView()).Result)
+{
+    Console.WriteLine("{0}\r\n", mailFolder.DisplayName);
+}
+
 ```
+
+Example output from MyLogWriter implementation for above request:
+
+[[https://raw.githubusercontent.com/wiki/ivfranji/GraphManagedApi/Images/LoggingExample.png|alt=octocat]]
