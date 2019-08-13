@@ -23,7 +23,7 @@ internal class MyLogWriter : ILogWriter
     /// <summary>
     /// Lazy singleton instance.
     /// </summary>
-    private static Lazy<ConsoleLogWriter> instance = new Lazy<MyLogWriter>(() => new MyLogWriter());
+    private static Lazy<MyLogWriter> instance = new Lazy<MyLogWriter>(() => new MyLogWriter());
 
     /// <summary>
     /// Text writer.

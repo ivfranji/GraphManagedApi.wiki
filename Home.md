@@ -4,5 +4,6 @@
 * * [Registering Microsoft Graph Application](https://github.com/ivfranji/GraphManagedApi/wiki/Registering-Microsoft-Graph-App)
 * * [Authenticating to Microsoft Graph](https://github.com/ivfranji/GraphManagedApi/wiki/Authenticating-to-Microsoft-Graph)
 * * [Example how to list folders within MsgRoot](https://github.com/ivfranji/GraphManagedApi/wiki/Example-List-Mail-Folders)
+* * [Logging requests and responses](https://github.com/ivfranji/GraphManagedApi/wiki/Logging-Request-Response)
 
 More to follow.
