@@ -33,7 +33,7 @@ internal class MyLogWriter : ILogWriter
     /// <summary>
     /// Create new instance of <see cref="DefaultLogWriter"/>
     /// </summary>
-    private MyLogWriter()
+    public MyLogWriter()
     {
         this.LoggingEnabled = false;
         this.LogFlag = LogFlag.None;
